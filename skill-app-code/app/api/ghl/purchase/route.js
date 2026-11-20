@@ -1,4 +1,5 @@
 import { createAdminClient } from "@/lib/supabase/admin";
+import { createLoginLink } from "@/lib/loginLinks";
 import {
   jsonResponse as json,
   verifyGhlSignature,
@@ -127,12 +128,20 @@ export async function POST(request) {
     }
   }
 
-  // Build our own confirm URL from the token hash rather than using
-  // Supabase's action_link: this one keeps the /auth/set-password
-  // destination and verifies cross-device (no PKCE verifier needed).
-  const setPasswordUrl =
+  // A 7 day link (lib/loginLinks.js): the challenge gives people 48 hours
+  // to get ready, and Supabase's own token dies after 24. If it can't be
+  // stored, fall back to our confirm URL built from that 24 hour token
+  // (keeps the set-password step, verifies on any device).
+  let setPasswordUrl =
     `${siteUrl}/auth/confirm?token_hash=${encodeURIComponent(tokenHash)}` +
     `&type=recovery&next=${encodeURIComponent("/auth/set-password")}`;
+  if (userId) {
+    try {
+      setPasswordUrl = await createLoginLink(supabase, userId, siteUrl);
+    } catch (err) {
+      console.error("ghl/purchase createLoginLink failed:", err?.message);
+    }
+  }
 
   return json({
     ok: true,

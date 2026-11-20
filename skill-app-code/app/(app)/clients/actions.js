@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { getIsCoach } from "@/lib/data/coach";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { createLoginLink } from "@/lib/loginLinks";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // The free challenge's mesocycle template (migration 0033).
@@ -92,11 +93,17 @@ export async function inviteToSkill({ name, email } = {}) {
   const origin =
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
     `${h.get("x-forwarded-proto") ?? "https"}://${h.get("host")}`;
-  // Our own confirm URL (as the webhook builds it): verifies on any
-  // device and lands on the set-password screen.
-  const url =
+  // A 7 day link (lib/loginLinks.js), as the webhook sends. Falls back to
+  // our confirm URL built from the 24 hour Supabase token if it can't be
+  // stored: verifies on any device and lands on the set-password screen.
+  let url =
     `${origin}/auth/confirm?token_hash=${encodeURIComponent(tokenHash)}` +
     `&type=recovery&next=${encodeURIComponent("/auth/set-password")}`;
+  try {
+    url = await createLoginLink(admin, userId, origin);
+  } catch (err) {
+    console.error("inviteToSkill createLoginLink failed:", err?.message);
+  }
 
   // So the client list shows them next time, not a copy kept from before.
   revalidatePath("/clients");

@@ -27,13 +27,15 @@ export default function ConfirmPage({ searchParams }) {
 
 async function ConfirmForm({ searchParams }) {
   const params = await searchParams;
+  const loginToken = first(params.t);
   const tokenHash = first(params.token_hash);
   const type = first(params.type);
   const code = first(params.code);
-  if (!(tokenHash && type) && !code) redirect("/login?error=expired");
+  if (!loginToken && !(tokenHash && type) && !code) redirect("/login?error=expired");
 
   return (
     <form action={confirmLink} className="flex flex-col">
+      {loginToken ? <input type="hidden" name="t" value={loginToken} /> : null}
       {tokenHash ? <input type="hidden" name="token_hash" value={tokenHash} /> : null}
       {type ? <input type="hidden" name="type" value={type} /> : null}
       {code ? <input type="hidden" name="code" value={code} /> : null}

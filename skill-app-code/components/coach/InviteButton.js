@@ -138,7 +138,7 @@ function InviteSheet({ onClose }) {
               </div>
               {error ? <p className="text-[14px] text-danger">{error}</p> : null}
               <p className="text-[13px] leading-snug text-dim">
-                The link signs them in once, when they tap Continue on it. If it stops working, invite the same
+                The link works for 7 days and signs them in once, when they tap Continue on it. If it stops working, invite the same
                 email again for a fresh one. Their account and workouts stay as they are.
               </p>
               <button
