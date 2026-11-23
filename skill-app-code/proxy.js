@@ -153,7 +153,11 @@ export async function proxy(request) {
         .order("created_at", { ascending: false })
         .limit(1)
         .maybeSingle();
-      const basis = run?.started_at || run?.start_date;
+      // Count only from the day they tapped "Start my 14 days". A run that
+      // hasn't started is still in its prep window and never lapses, even
+      // though start_date is filled in at sign-up (same rule as
+      // getChallengeAccess). Older runs had started_at backfilled (0037).
+      const basis = run?.started_at;
       let challengeLapsed = false;
       if (basis) {
         const startMs = Date.parse(`${basis}T00:00:00Z`);
