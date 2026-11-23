@@ -35,7 +35,7 @@ export default function StartChallengeButton() {
         {pending ? "Starting..." : "Start my 14 days"}
       </button>
       <p className="text-center text-[13px] text-dim">
-        This begins your day 1. The counter and checklist start now.
+        This starts day 1. From then, weigh in every morning and aim for 3 sessions a week plus 1 cardio.
       </p>
       {error ? (
         <p className="text-center text-[14px] text-danger" role="alert">

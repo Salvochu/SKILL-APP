@@ -432,7 +432,7 @@ h4 {
   .progress-stripes { animation: none; }
 }
 
-/* "Before you start" card (components/challenge/ChallengeStart.js): a
+/* "Before you start" card (components/challenge/ChallengePrep.js): a
    slowly drifting warm gradient with an occasional shine sweep. */
 .challenge-start {
   background: linear-gradient(135deg, var(--panel-warm), var(--color-surface) 58%);

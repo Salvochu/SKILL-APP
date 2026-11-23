@@ -144,32 +144,40 @@ export function getChallengeDay(day) {
   return CHALLENGE_DAYS.find((d) => d.day === day) ?? null;
 }
 
-// The "Before you start" setup steps, pinned at the top of the Challenge
-// tab (open on days 1-2, collapsed after). The first three are one-time
-// things to do before day 1; the last is the ongoing rules for the 14
-// days themselves (weigh in daily, three sessions plus cardio) - kept as
-// a numbered item too rather than a separate note, so it doesn't look
-// like an orphaned line under the list.
-export const SETUP_STEPS = [
+// The "Before you start" steps (components/challenge/PrepSteps.js): four
+// one-time things to do before tapping "Start my 14 days", shown one at
+// a time. `lesson` steps open that video; `href` links out; the rest are
+// ticked by hand. The ongoing rules (weigh in daily, three sessions plus
+// cardio) sit under the start button instead.
+export const PREP_STEPS = [
   {
+    id: "welcome",
+    title: "Watch the welcome video",
+    detail: "Two minutes from me on how the 14 days work and what actually matters.",
+    lesson: "start-here",
+    cta: "Play video",
+  },
+  {
+    id: "meal",
+    title: "Learn how to read your meal plan",
+    detail:
+      "Portions, swaps and the grocery list. Your meal plan is in your welcome email, matched to your bodyweight.",
+    lesson: "read-your-meal-plan",
+    cta: "Play video",
+  },
+  {
+    id: "shop",
+    title: "Do your food shop",
+    detail: "Shop for the week using your plan. Portions, not calorie counting.",
+    cta: "Done, I've shopped",
+  },
+  {
+    id: "photos",
     title: "Take your day 1 photos",
     detail:
-      "Front, side and back. Same spot, same light, same time of day. Upload them in the app now, then compare with your day 14 photos for the real before and after.",
-    action: "photos",
-  },
-  {
-    title: "Watch: how to read your meal plan",
-    detail: "Portions, swaps and the grocery list, matched to your bodyweight from your welcome email.",
-    action: "meal-video",
-  },
-  {
-    title: "Do your food shop",
-    detail: "Once you've watched the video above, shop for the week using your plan. Portions, not calorie counting.",
-  },
-  {
-    title: "Once you're in",
-    detail:
-      "Weigh in every morning before food or water, and aim for three sessions a week plus one cardio session. Two is fine if life gets in the way. Never zero.",
+      "On the morning you start: front, side and back. Same spot, same light, same time of day. On day 14 you take them again for your real before and after.",
+    href: "/body",
+    cta: "Upload photos",
   },
 ];
 

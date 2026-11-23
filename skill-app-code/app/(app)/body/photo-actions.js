@@ -60,6 +60,9 @@ export async function uploadProgressPhoto(formData) {
 
   // The Body page's photos row shows the count and latest date.
   revalidatePath("/body");
+  // The challenge setup step "Take your day 1 photos" ticks off a photo.
+  revalidatePath("/challenge");
+  revalidatePath("/log");
   return { ok: true };
 }
 
@@ -88,5 +91,8 @@ export async function deleteProgressPhoto(id) {
   if (error) return { error: error.message };
 
   revalidatePath("/body");
+  // The challenge setup step "Take your day 1 photos" ticks off a photo.
+  revalidatePath("/challenge");
+  revalidatePath("/log");
   return { ok: true };
 }
